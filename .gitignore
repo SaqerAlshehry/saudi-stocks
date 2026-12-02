@@ -16,3 +16,6 @@ data/processed/
 
 # Raw prices and Power BI exports are committed on purpose, so the repo works
 # (and the dashboard runs) without downloading anything first.
+
+# Power BI files can contain personal data-source links (e.g. OneDrive paths). Keep them local.
+*.pbix
