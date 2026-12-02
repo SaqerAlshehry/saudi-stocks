@@ -5,7 +5,11 @@ Daily prices go through a tested **PySpark** pipeline that
 cleans the data, computes performance and risk metrics, and exports a model that's ready to
 load into **Power BI**. A **Streamlit** dashboard shows the same results straight from Python.
 
+[![Open the live dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://saudi-stocks.streamlit.app)
 ![CI](https://github.com/SaqerAlshehry/saudi-stocks/actions/workflows/ci.yml/badge.svg)
+
+**Live demo:** [saudi-stocks.streamlit.app](https://saudi-stocks.streamlit.app). It may take
+~30 seconds to wake up if nobody has opened it recently.
 
 ### Power BI report: stock overview
 ![Power BI stock overview page](docs/powerbi_overview.png)
