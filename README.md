@@ -170,8 +170,3 @@ saudi-stocks-analytics/
 ## Built with
 
 PySpark · pandas · yfinance · Power BI · Streamlit · Plotly · pytest · Ruff · uv · GitHub Actions
-
----
-
-*Version 2 of an earlier notebook-based project. Data from Yahoo Finance, for learning and
-portfolio purposes only. Not investment advice.*
