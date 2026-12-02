@@ -88,13 +88,13 @@ with overview:
         legend=dict(orientation="h", y=1.1),
         margin=dict(t=60, b=10),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     a, b = st.columns(2)
     dd = px.area(d, x="date", y="drawdown_pct", title="Distance from all-time peak (%)")
     dd.update_traces(line_color=RED, fillcolor="rgba(192,57,43,0.25)")
     dd.update_layout(height=300, yaxis_title=None, xaxis_title=None, margin=dict(t=50, b=10))
-    a.plotly_chart(dd, use_container_width=True)
+    a.plotly_chart(dd, width="stretch")
 
     y = t["yearly"][t["yearly"].ticker == ticker].copy()
     y["label"] = y.year.astype(str) + y.is_partial_year.map({True: "*", False: ""})
@@ -115,7 +115,7 @@ with overview:
         xaxis_type="category",
         margin=dict(t=50, b=10),
     )
-    b.plotly_chart(yr, use_container_width=True)
+    b.plotly_chart(yr, width="stretch")
 
     a, b = st.columns(2)
     vy = px.bar(
@@ -132,7 +132,7 @@ with overview:
         xaxis_type="category",
         margin=dict(t=50, b=10),
     )
-    a.plotly_chart(vy, use_container_width=True)
+    a.plotly_chart(vy, width="stretch")
 
     m = t["monthly"][t["monthly"].ticker == ticker]
     pick_year = b.selectbox("Monthly average close for", sorted(m.year.unique(), reverse=True))
@@ -146,7 +146,7 @@ with overview:
         color_discrete_sequence=[GREEN],
     )
     ml.update_layout(height=260, xaxis_title=None, yaxis_title=None, margin=dict(t=50, b=10))
-    b.plotly_chart(ml, use_container_width=True)
+    b.plotly_chart(ml, width="stretch")
 
     st.subheader("Biggest single-day moves")
     e = t["extremes"][t["extremes"].ticker == ticker]
@@ -159,9 +159,9 @@ with overview:
     )
     cols = ["Date", "Close", "Change", "Volume"]
     best.caption("Best days")
-    best.dataframe(moves[moves.kind == "Best"][cols], hide_index=True, use_container_width=True)
+    best.dataframe(moves[moves.kind == "Best"][cols], hide_index=True, width="stretch")
     worst.caption("Worst days")
-    worst.dataframe(moves[moves.kind == "Worst"][cols], hide_index=True, use_container_width=True)
+    worst.dataframe(moves[moves.kind == "Worst"][cols], hide_index=True, width="stretch")
 
 # ---------------------------------------------------------------- comparison
 with comparison:
@@ -183,7 +183,7 @@ with comparison:
     growth.update_layout(
         height=420, yaxis_title="SAR", xaxis_title=None, legend_title=None, margin=dict(t=50, b=10)
     )
-    st.plotly_chart(growth, use_container_width=True)
+    st.plotly_chart(growth, width="stretch")
 
     a, b = st.columns(2)
     ranked = s.sort_values("cagr_pct")
@@ -199,7 +199,7 @@ with comparison:
     cagr.update_layout(
         height=400, showlegend=False, xaxis_title=None, yaxis_title=None, margin=dict(t=50, b=10)
     )
-    a.plotly_chart(cagr, use_container_width=True)
+    a.plotly_chart(cagr, width="stretch")
 
     risk = px.scatter(
         s,
@@ -219,7 +219,7 @@ with comparison:
         yaxis_title="CAGR (%)",
         margin=dict(t=50, b=10),
     )
-    b.plotly_chart(risk, use_container_width=True)
+    b.plotly_chart(risk, width="stretch")
 
     corr = t["corr"].pivot(index="company_a", columns="company_b", values="correlation")
     heat = px.imshow(
@@ -231,7 +231,7 @@ with comparison:
         title="How closely daily returns move together",
     )
     heat.update_layout(height=520, xaxis_title=None, yaxis_title=None, margin=dict(t=50, b=10))
-    st.plotly_chart(heat, use_container_width=True)
+    st.plotly_chart(heat, width="stretch")
 
     st.subheader("Scorecard")
     scorecard = pd.DataFrame(
@@ -250,7 +250,7 @@ with comparison:
             + ")",
         }
     )
-    st.dataframe(scorecard, hide_index=True, use_container_width=True)
+    st.dataframe(scorecard, hide_index=True, width="stretch")
 
 # ---------------------------------------------------------------- notes
 with notes:

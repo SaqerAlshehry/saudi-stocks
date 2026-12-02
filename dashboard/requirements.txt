@@ -1,0 +1,5 @@
+# Only what the dashboard needs. It reads the CSVs in data/powerbi, so no Spark or Java.
+# Streamlit Community Cloud picks this file up because it sits next to app.py.
+streamlit>=1.50,<2
+pandas>=2.2,<3
+plotly>=5.24

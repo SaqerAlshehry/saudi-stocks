@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dashboard = ["streamlit>=1.40", "plotly>=5.24"]
+dashboard = ["streamlit>=1.50", "plotly>=5.24"]
 
 [project.scripts]
 saudi-stocks = "saudi_stocks.cli:main"

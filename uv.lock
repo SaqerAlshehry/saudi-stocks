@@ -2015,7 +2015,7 @@ requires-dist = [
     { name = "plotly", marker = "extra == 'dashboard'", specifier = ">=5.24" },
     { name = "pyarrow", specifier = ">=16" },
     { name = "pyspark", specifier = ">=4.0,<5" },
-    { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.40" },
+    { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.50" },
     { name = "yfinance", specifier = ">=0.2.50" },
 ]
 provides-extras = ["dashboard"]
