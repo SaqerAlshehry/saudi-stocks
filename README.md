@@ -5,7 +5,7 @@ An end-to-end analytics project on **10 of the largest Tadawul stocks**, with Sa
 cleans the data, computes performance and risk metrics, and exports a model that's ready to
 load into **Power BI**. A **Streamlit** dashboard shows the same results straight from Python.
 
-![CI](https://github.com/YOUR-USERNAME/saudi-stocks-analytics/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/SaqerAlshehry/saudi-stocks/actions/workflows/ci.yml/badge.svg)
 
 ### Power BI report: stock overview
 ![Power BI stock overview page](docs/powerbi_overview.png)
