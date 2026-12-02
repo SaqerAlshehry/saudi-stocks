@@ -74,11 +74,11 @@ green/navy/gold palette used below.
 
 ## 5. Report pages
 
-### Page 1 — Stock overview (focus: Aramco)
+### Page 1 — Stock overview (one company at a time)
 
 | Visual | Fields | Notes |
 |---|---|---|
-| Slicer (dropdown) | `dim_company[company]` | Single select, default *Saudi Aramco* |
+| Slicer (dropdown) | `dim_company[company]` | Single select |
 | Slicer (between) | `dim_date[date]` | Date range |
 | 6 × Card | Latest Close, Period Return %, Highest Close, Lowest Close, Volatility (annualized), Worst Drawdown % | Top row |
 | Line chart | X: `fact_daily_prices[date]`, Y: `close`, `ma_50`, `ma_200` | Price with 50/200-day averages |

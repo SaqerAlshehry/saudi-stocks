@@ -1,7 +1,7 @@
 # Saudi Stocks Analytics: PySpark → Power BI
 
-An end-to-end analytics project on **10 of the largest Tadawul stocks**, with Saudi Aramco
-(2222.SR) as the main focus. Daily prices go through a tested **PySpark** pipeline that
+An end-to-end analytics project on **10 of the largest Saudi (Tadawul) stocks**.
+Daily prices go through a tested **PySpark** pipeline that
 cleans the data, computes performance and risk metrics, and exports a model that's ready to
 load into **Power BI**. A **Streamlit** dashboard shows the same results straight from Python.
 
@@ -35,7 +35,7 @@ Same period for every stock: **11 Dec 2019 → 2 Dec 2026**, dividends included.
 | stc | +50.3% | +6.0% | 18.9% | −34.5% |
 | Savola | +48.4% | +5.8% | 31.3% | −47.6% |
 | Saudi National Bank | +38.6% | +4.8% | 25.3% | −47.9% |
-| **Saudi Aramco** | **+26.4%** | **+3.4%** | **16.6%** | **−28.5%** |
+| Saudi Aramco | +26.4% | +3.4% | 16.6% | −28.5% |
 | Saudi Electricity | −0.7% | −0.1% | 24.8% | −50.6% |
 | Seera | −14.2% | −2.2% | 30.9% | −60.3% |
 | SABIC | −28.2% | −4.6% | 23.0% | −61.3% |
