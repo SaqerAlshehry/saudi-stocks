@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Spark leftovers
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Big intermediate files. Rebuilt by `saudi-stocks analyze`.
+data/processed/
+
+# Raw prices and Power BI exports are committed on purpose, so the repo works
+# (and the dashboard runs) without downloading anything first.

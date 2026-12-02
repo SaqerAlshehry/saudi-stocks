@@ -1,0 +1,80 @@
+// DAX measures for the Saudi Stocks report.
+// Create each one with "New measure" while the fact_daily_prices table is selected,
+// then paste the whole block (name included).
+//
+// The pipeline stores percentages as plain numbers (9.87 means 9.87%), so the
+// measures divide by 100. That way you can format them as % in Power BI.
+
+
+// ---------- Price ----------
+
+Latest Close =
+VAR EndDay = MAX ( fact_daily_prices[date] )
+RETURN
+    CALCULATE ( MAX ( fact_daily_prices[close] ), fact_daily_prices[date] = EndDay )
+
+Highest Close = MAX ( fact_daily_prices[close] )
+
+Lowest Close = MIN ( fact_daily_prices[close] )
+
+Average Close = AVERAGE ( fact_daily_prices[close] )
+
+
+// ---------- Volume ----------
+// Volume is blank on the days Yahoo got wrong (Mar–Jun 2023), and AVERAGE skips blanks.
+
+Average Daily Volume = AVERAGE ( fact_daily_prices[volume] )
+
+Total Volume = SUM ( fact_daily_prices[volume] )
+
+
+// ---------- Returns & risk ----------
+// These react to whatever date range and stock you pick on the page.
+// Variables are EndDay/StartDay because LastDate and FirstDate are DAX function names.
+
+Period Return % =
+VAR StartDay = MIN ( fact_daily_prices[date] )
+VAR EndDay = MAX ( fact_daily_prices[date] )
+VAR StartPrice =
+    CALCULATE ( SUM ( fact_daily_prices[adj_close] ), fact_daily_prices[date] = StartDay )
+VAR EndPrice =
+    CALCULATE ( SUM ( fact_daily_prices[adj_close] ), fact_daily_prices[date] = EndDay )
+RETURN
+    DIVIDE ( EndPrice, StartPrice ) - 1
+
+Volatility (annualized) =
+STDEV.S ( fact_daily_prices[daily_return_pct] ) * SQRT ( 250 ) / 100
+
+Worst Drawdown % = MIN ( fact_daily_prices[drawdown_pct] ) / 100
+
+Up Days % =
+DIVIDE (
+    COUNTROWS ( FILTER ( fact_daily_prices, fact_daily_prices[daily_return_pct] > 0 ) ),
+    COUNTROWS ( FILTER ( fact_daily_prices, NOT ISBLANK ( fact_daily_prices[daily_return_pct] ) ) )
+)
+
+Trading Days = COUNTROWS ( fact_daily_prices )
+
+
+// ---------- From the summary tables ----------
+// Create these on the table they read from.
+
+Year Return % = SUM ( yearly_stats[year_return_pct] ) / 100
+
+Year Max Drawdown % = SUM ( yearly_stats[max_drawdown_pct] ) / 100
+
+CAGR % = AVERAGE ( company_summary[cagr_pct] ) / 100
+
+Avg Correlation = AVERAGE ( return_correlations[correlation] )
+
+
+// ---------- Labels ----------
+
+Selected Company =
+IF (
+    HASONEVALUE ( dim_company[company] ),
+    VALUES ( dim_company[company] ),
+    "All companies"
+)
+
+Data As Of = "Data as of " & FORMAT ( MAX ( fact_daily_prices[date] ), "d mmm yyyy" )

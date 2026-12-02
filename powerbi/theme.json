@@ -1,0 +1,27 @@
+{
+  "name": "Saudi Stocks",
+  "dataColors": [
+    "#00843D",
+    "#1F4E79",
+    "#C9A227",
+    "#7A5195",
+    "#EF5675",
+    "#2A9D8F",
+    "#F4A261",
+    "#6C757D",
+    "#264653",
+    "#E76F51"
+  ],
+  "good": "#00843D",
+  "bad": "#C0392B",
+  "neutral": "#C9A227",
+  "background": "#FFFFFF",
+  "foreground": "#1B1B1B",
+  "tableAccent": "#00843D",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1B1B1B" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1B1B1B" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A4A4A" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1B1B1B" }
+  }
+}
