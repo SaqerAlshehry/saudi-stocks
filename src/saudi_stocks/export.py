@@ -20,7 +20,7 @@ def to_pandas(df: DataFrame, decimals: int = 4) -> pd.DataFrame:
 
 def write_csvs(tables: dict[str, pd.DataFrame], out_dir: Path) -> None:
     # Spark's own CSV writer gives you a folder of part-0000 files with timezone-stamped
-    # dates (that's what the old project had). These tables are small, so pandas it is.
+    # dates. These tables are small, so pandas it is.
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, pdf in tables.items():
         pdf.to_csv(out_dir / f"{name}.csv", index=False, date_format="%Y-%m-%d")

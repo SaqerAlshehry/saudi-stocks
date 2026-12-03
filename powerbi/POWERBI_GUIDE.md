@@ -85,7 +85,7 @@ green/navy/gold palette used below.
 | Area chart | X: `date`, Y: `drawdown_pct` | How far below its peak the stock was |
 | Clustered column | X: `yearly_stats[year]`, Y: Year Return % | Conditional colors: green > 0, red < 0 |
 | Clustered column | X: `dim_date[year]`, Y: Total Volume | Trading activity by year |
-| Line chart | X: `dim_date[month_name]`, Y: Average Close | Add a year slicer next to it (same as the old dashboard) |
+| Line chart | X: `dim_date[month_name]`, Y: Average Close | Add a year slicer next to it |
 | Table | `extreme_days`: kind, rank, date, close, daily_return_pct | Biggest up and down days |
 | Card | Data As Of | Small, in a corner |
 
