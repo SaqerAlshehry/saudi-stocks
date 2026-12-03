@@ -107,9 +107,8 @@ The raw Yahoo data has real problems, and the pipeline fixes them instead of hid
 
 - Returns use the **adjusted close**, so dividends and Aramco's bonus shares count as
   return. Price levels (highs, lows, charts) use the regular close.
-- **Yearly return** runs from the previous year's last close to this year's last close.
-  The original notebook used the first and last close *within* the year, which misses the
-  move into the first trading day.
+- **Yearly return** runs from the previous year's last close to this year's last close, so
+  the move into the first trading day of each year is counted too.
 - **Volatility** = standard deviation of daily returns × √250 (Tadawul trades about 250 days a year).
 - **Comparisons** all start on Aramco's first trading day, so every stock covers the same period.
 
