@@ -40,8 +40,8 @@ def test_returns_do_not_leak_between_tickers(make_prices):
 
 
 def test_yearly_return_runs_from_previous_year_end(make_prices):
-    # The old notebook measured first-close-to-last-close inside each year, which skips
-    # the move between New Year's Eve and the first trading day.
+    # Measuring first-close-to-last-close inside each year would skip the move between
+    # New Year's Eve and the first trading day, so the base is last year's close.
     daily = A.add_daily_metrics(
         make_prices(
             [
